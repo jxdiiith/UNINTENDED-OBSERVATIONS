@@ -1,0 +1,354 @@
+/* zwei calls name mit leerzeiche = etw in einer class und kein leerzeiche = beides gleichzeitig*/
+
+/*Grundeinstellungen (gelten überall)*/
+/* alle grössen und abstände = 80 % der alten werte, damit 100 % so aussieht wie vorher 80 % */
+:root {
+    --font-mono: "IBM Plex Mono", monospace;
+    --font-text: "neue-haas-unica", sans-serif;
+
+    --size-title: 26px;   /* vorher 32 */
+    --size-section: 19px; /* vorher 24 */
+    --size-text: 14px;    /* vorher 17 */
+    --size-small: 11px;   /* vorher 14 */
+    --size-tiny: 10px;    /* vorher 12 */
+
+    --page-margin: 32px;  /* vorher 40 */
+
+    --color-select: #FF0000;
+    --color-grey: #8a8a8a;
+    --color-line: rgba(0, 0, 0, 0.3);
+    --color-box: #efefef; /* graue boxen (wie bei den obs-infos) */
+}
+
+* { /* standard-abstände browser auf 0 */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    padding: var(--page-margin);
+    font-family: var(--font-text);
+}
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 13px; /* vorher browser-standard 16px */
+}
+
+.site-nav {
+    display: flex;
+    gap: 32px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--color-select);
+}
+
+
+/* grid/sitebuild up (alle seiten)*/
+
+.page {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 20px;
+    margin-top: 64px;
+}
+
+.intro { /* linke spalte, bleibt beim scrollen stehen */
+    grid-column: 1 / 5;
+    position: sticky;
+    top: 32px;
+    align-self: start;
+}
+
+.content { /* rechter bereich startseite */
+    grid-column: 6 / 13;
+    padding-left: 48px; /* videos etwas kleiner: mehr = kleiner, 0 = so gross wie vorher */
+}
+
+
+/* typo stiling */
+.title {
+    font-family: var(--font-mono);
+    font-size: var(--size-title);
+    font-weight: 400;
+    margin-bottom: 10px;
+}
+
+.section-title { /* zurzeit nicht verwendet */
+    font-family: var(--font-mono);
+    font-size: var(--size-section);
+    font-weight: 400;
+    margin: 24px 0 10px;
+}
+
+.text {
+    font-family: var(--font-text);
+    font-size: var(--size-text);
+    line-height: 1.4;
+}
+
+.label { /* kleine graue bezeichnungen (source, select observation) */
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 22px 0 6px;
+}
+
+.datasheet dt,
+.label { /* gleiche typo für alle grauen bezeichnungen */
+    font-family: var(--font-mono);
+    font-size: var(--size-small);
+    color: var(--color-grey);
+}
+
+.count { color: var(--color-grey); } /* anzahl (06 obs., filter-zahlen) */
+
+
+/* kopfzeilen als graue box (startseite + filterleiste kameraseite) */
+
+.filterbar,
+.sectionbar {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    padding: 6px 10px;
+    margin-bottom: 16px;
+    background: var(--color-box); /* box statt linien oben und unten */
+    font-family: var(--font-mono);
+    font-size: var(--size-small);
+    text-transform: uppercase;
+    white-space: nowrap; /* nichts bricht auf zwei zeilen um */
+}
+
+.filterbar .label,
+.sectionbar .label { margin: 0 12px 0 0; }
+
+.sectionbar {
+    justify-content: space-between; /* anzahl ganz nach rechts */
+}
+
+.video-grid + .sectionbar { /* sectionbar direkt nach einem grid = abstand nach oben */
+    margin-top: 32px;
+}
+
+
+/* home page */
+
+.video-grid { /* beide grids */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    align-items: start;
+}
+
+.video-grid video { /*videos inside the grids*/
+    width: 100%;
+    display: block;
+}
+
+.video-grid-main video { /* die 3 hauptvideos, ganz sichtbar (nicht mehr zugeschnitten) */
+    outline: 4px solid transparent;
+    outline-offset: -2px; /*genau auf video und nciht ausserhalb*/
+    transition: outline-color 0.2s;
+}
+
+.cam-card { /* ganze karte (video + angaben) ist ein link */
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.cam-card:hover video { /* hover über ganze karte = rahmen rot */
+    outline-color: var(--color-select);
+}
+
+/* zurzeit nicht verwendet (additional material ist von der startseite weg) */
+.video-grid-additional { /* 4 spalten = fragmente kleiner als hauptvideos */
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.video-grid-additional video:first-child { /*grid 2 1 video über 2 reihe*/
+    grid-row: span 2;
+}
+
+
+/* subsites, left*/
+
+.datasheet {
+    display: grid;
+    grid-template-columns: 80px 1fr; /* links bezeichnung, rechts wert (80 damit "frame rate" platz hat) */
+    padding: 2px 10px;
+    background: var(--color-box); /* graue box statt linie oben */
+    font-family: var(--font-mono);
+    font-size: var(--size-small);
+    text-transform: uppercase;
+}
+
+.datasheet dt,
+.datasheet dd {
+    padding: 6px 0;
+    border-bottom: 1px solid #fff; /* weisse trennlinien in der box */
+}
+
+.datasheet dt:nth-last-child(2),
+.datasheet dd:last-child { /* letzte zeile ohne linie */
+    border-bottom: none;
+}
+
+.datasheet dd { /* werte = welt = neue haas */
+    font-family: var(--font-text);
+    font-size: var(--size-small);
+    text-transform: none;
+}
+
+.source-video { /* zurzeit nicht verwendet (source ist jetzt auf der startseite) */
+    width: 35%;
+    display: block;
+}
+
+
+/* subsite right*/
+
+.content-cam { /* filterleiste und raster untereinander */
+    grid-column: 5 / 13;
+    display: flex;
+    flex-direction: column;
+}
+
+.filterbar .arrow { color: var(--color-grey); }
+
+.filter { /* so it doesn't look like a standard button */
+    background: none;
+    padding: 3px 6px;
+    border: 1px solid transparent;  /* unsichtbarer rahmen, damit nichts springt */
+    font: inherit;
+    color: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+}
+
+.filter.is-active {
+    border-color: var(--color-select);
+}
+
+.filter:hover,
+.filter:hover .count,
+.filter.is-active,
+.filter.is-active .count {
+    color: var(--color-select);
+}
+
+.filter.is-parent,
+.filter.is-parent .count {
+    color: var(--color-select);
+}
+
+
+/* ----- raster: video + ausschnitte ----- */
+
+.cam-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    grid-template-areas:
+        "obs03 video obs01 obs02"
+        "obs04 video obs05 obs06";
+    column-gap: 20px;
+}
+
+.cam-video { grid-area: video; }
+.obs-01    { grid-area: obs01; }
+.obs-02    { grid-area: obs02; }
+.obs-03    { grid-area: obs03; }
+.obs-04    { grid-area: obs04; }
+.obs-05    { grid-area: obs05; }
+.obs-06    { grid-area: obs06; }
+
+.obs-01, .obs-02, .obs-03 { align-self: start; } /* obere reihe klebt oben */
+.obs-04, .obs-05, .obs-06 { align-self: end; }   /* untere reihe klebt unten */
+
+.cam-grid video {
+    width: 100%;
+    display: block;
+}
+
+
+/* ----- ausschnitte als datensatz ----- */
+
+.obs {
+    /*border-top: 1px solid #111;
+    padding-top: 6px;*/
+    transition: opacity 0.3s, filter 0.3s; /*damit ausgraue smooth in both directions*/
+}
+
+.obs.is-dimmed { /*ausgrauen wenn filter active*/ /*element dass beide klassen hat*/
+    opacity: 0.30;
+    filter: grayscale(1);
+}
+
+.obs.is-dimmed .info-toggle { /* ausgegraut = [+] nicht klickbar */
+    cursor: default;
+}
+
+.obs figcaption { /*alle figcaption die innerhalb von obs sind*/
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    font-family: var(--font-mono);
+    font-size: var(--size-small);
+}
+
+.info-toggle {
+    background: none;
+    border: none;
+    font: inherit;
+    color: var(--color-grey);
+    cursor: pointer;
+}
+
+.obs-media { /* damit infos über dem video liegen können */
+    position: relative;
+    overflow: hidden;
+}
+
+.obs video {
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    transform: scale(1.025);  /* 2.5 % grösser*/
+}
+
+.obs-info { /* versteckt, bis [+] geklickt wird */
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    grid-template-columns: auto 1fr;
+    gap: 2px 10px;
+    padding: 6px 8px;
+    background: rgba(239, 239, 239, 0.94); /* gleiches grau wie --color-box, leicht durchsichtig */
+    font-family: var(--font-mono);
+    font-size: var(--size-tiny);
+}
+
+.obs-info dd { /* werte = welt = neue haas */
+    font-family: var(--font-text);
+}
+
+.obs-info dt {
+    color: var(--color-grey);
+    text-transform: uppercase;
+}
+
+.obs.is-open .obs-info {
+    display: grid;
+}
