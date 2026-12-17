@@ -260,7 +260,7 @@ a:hover {
     grid-template-columns: 1fr 1.6fr 1fr 1fr;
     grid-template-rows: 1fr 1fr;
     grid-template-areas:
-        "obs03 video obs01 obs02"
+        "obs01 video obs02 obs03"
         "obs04 video obs05 obs06";
     column-gap: 20px;
 }
