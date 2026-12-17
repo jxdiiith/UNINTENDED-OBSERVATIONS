@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAM 02</title>
+
+    <!--rel isch wie de name azeigt wird-->
+    <link href="../style.css" rel="stylesheet" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://use.typekit.net/cwv8qjo.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a href="../index.html">HOME > CAM 02</a>
+        <nav class="site-nav">
+            <a href="archive.html">ARCHIVE</a>
+            <a href="about.html">ABOUT</a>
+        </nav>
+    </header>
+
+    <main class="page">
+        <section class="intro">
+            <h1 class="title">CAM 02</h1>
+
+            <dl class="datasheet"> <!--dl = descirpiton list, containter für ganze liste-->
+                <dt>Date</dt> <!--dt = descirpiton term, bezeichnung-->
+                <dd>Unknown</dd> <!--dd = descirpiton details, wert zu bezeichnung--> <!--ausfüllen falls bekannt-->
+                <dt>Time</dt>
+                <dd>Unknown</dd>
+                <dt>Place</dt>
+                <dd>Mittlere Brücke</dd>
+                <dt>City</dt>
+                <dd>Basel, CH</dd>
+                <dt>Duration</dt>
+                <dd>00:06.96</dd>
+                <dt>Frame rate</dt>
+                <dd>25 fps</dd>
+                <dt>Likes</dt>
+                <dd>724</dd> 
+                <dt>Persons</dt>
+                <dd>?? in frame</dd> <!--anzahl personen im ganzen video zählen und eintragen-->
+                <dt>Archived</dt>
+                <dd>06 Obs.</dd>
+            </dl>
+        </section>
+
+        <section class="content content-cam">
+            <div class="filterbar">
+                <span class="label">Select observation</span>
+                <button class="filter is-active" data-filter="all">All <span class="count">06</span></button>
+                <button class="filter" data-filter="cycling">Cycling <span class="count">02</span></button>
+                <button class="filter" data-filter="walking">Walking <span class="count">03</span></button>
+                <button class="filter" data-filter="sitting">Sitting <span class="count">01</span></button>
+            </div>
+
+            <div class="cam-grid">
+                <figure class="cam-video">
+                    <video src="../media/camsubsite02.mp4" autoplay muted loop playsinline></video>
+                </figure>
+
+                <figure class="obs obs-01" data-category="walking">
+                    <figcaption>
+                        <span>OBS 02.01</span>
+                        <button class="info-toggle">[+]</button>
+                    </figcaption>
+                    <div class="obs-media">
+                        <video src="../media/OBS_02.01.mp4" autoplay muted loop playsinline></video>
+                        <dl class="obs-info">
+                            <dt>Visible</dt>
+                            <dd>00:00.00 – 00:04.48</dd> 
+                            <dt>Wearing</dt>
+                            <dd>Red shirt, black backpack</dd>
+                            <dt>Direction</dt>
+                            <dd>Kleinbasel</dd>
+                        </dl>
+                    </div>
+                </figure>
+
+                <figure class="obs obs-02" data-category="cycling">
+                    <figcaption>
+                        <span>OBS 02.02</span>
+                        <button class="info-toggle">[+]</button>
+                    </figcaption>
+                    <div class="obs-media">
+                        <video src="../media/OBS_02.02.mp4" autoplay muted loop playsinline></video>
+                        <dl class="obs-info">
+                            <dt>Visible</dt>
+                            <dd>00:00.00 – 00:03.20</dd>  
+                            <dt>Wearing</dt>
+                            <dd>Black shirt</dd>
+                            <dt>Direction</dt>
+                            <dd>Grossbasel</dd> 
+                        </dl>
+                    </div>
+                </figure>
+
+                <figure class="obs obs-03" data-category="walking">
+                    <figcaption>
+                        <span>OBS 02.03</span>
+                        <button class="info-toggle">[+]</button>
+                    </figcaption>
+                    <div class="obs-media">
+                        <video src="../media/OBS_02.03.mp4" autoplay muted loop playsinline></video>
+                        <dl class="obs-info">
+                            <dt>Visible</dt>
+                            <dd>00:00.00 – 00:03.72</dd> 
+                            <dt>Wearing</dt>
+                            <dd>Denim shorts, Migros bag</dd>
+                            <dt>Direction</dt>
+                            <dd>Kleinbasel</dd> 
+                        </dl>
+                    </div>
+                </figure>
+
+                <figure class="obs obs-04" data-category="walking">
+                    <figcaption>
+                        <span>OBS 02.04</span>
+                        <button class="info-toggle">[+]</button>
+                    </figcaption>
+                    <div class="obs-media">
+                        <video src="../media/OBS_02.04.mp4" autoplay muted loop playsinline></video>
+                        <dl class="obs-info">
+                            <dt>Visible</dt>
+                            <dd>00:00.00 – 00:02.40</dd> 
+                            <dt>Wearing</dt>
+                            <dd>Pink top</dd>
+                            <dt>Direction</dt>
+                            <dd>Grossbasel</dd>
+                        </dl>
+                    </div>
+                </figure>
+
+                <figure class="obs obs-05" data-category="cycling">
+                    <figcaption>
+                        <span>OBS 02.05</span>
+                        <button class="info-toggle">[+]</button>
+                    </figcaption>
+                    <div class="obs-media">
+                        <video src="../media/OBS_02.05.mp4" autoplay muted loop playsinline></video>
+                        <dl class="obs-info">
+                            <dt>Visible</dt>
+                            <dd>00:00.00 – 00:01.12</dd> 
+                            <dt>Wearing</dt>
+                            <dd>Greenish shirt</dd> 
+                            <dt>Direction</dt>
+                            <dd>Kleinbasel</dd> 
+                        </dl>
+                    </div>
+                </figure>
+
+                <figure class="obs obs-06" data-category="sitting">
+                    <figcaption>
+                        <span>OBS 02.06</span>
+                        <button class="info-toggle">[+]</button>
+                    </figcaption>
+                    <div class="obs-media">
+                        <video src="../media/OBS_02.06.mp4" autoplay muted loop playsinline></video>
+                        <dl class="obs-info">
+                            <dt>Visible</dt>
+                            <dd>00:02.00 – 00:06.36</dd>  
+                            <dt>Wearing</dt>
+                            <dd>Unclear</dd>
+                            <dt>Direction</dt>
+                            <dd>Stationary on Kleinbasel side</dd>
+                        </dl>
+                    </div>
+                </figure>
+
+            </div>
+        </section>
+    </main>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>
