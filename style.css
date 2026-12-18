@@ -224,7 +224,9 @@ a:hover {
     flex-direction: column;
 }
 
-.filterbar .arrow { color: var(--color-grey); }
+.filterbar .divider { 
+    color: var(--color-grey); 
+} /* trennt aktivität und anzahl */
 
 .filter { /* so it doesn't look like a standard button */
     background: none;
@@ -244,11 +246,6 @@ a:hover {
 .filter:hover .count,
 .filter.is-active,
 .filter.is-active .count {
-    color: var(--color-select);
-}
-
-.filter.is-parent,
-.filter.is-parent .count {
     color: var(--color-select);
 }
 

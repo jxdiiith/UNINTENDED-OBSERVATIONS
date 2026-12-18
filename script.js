@@ -7,16 +7,8 @@ const observations = document.querySelectorAll('.obs');
 function setActiveButton(activeButton) {
     filterButtons.forEach(function (b) {
         b.classList.remove('is-active'); //aktiv überall entfernen
-        b.classList.remove('is-parent'); //überkategorie markierung überall entfernen
     });
     activeButton.classList.add('is-active');
-
-    //wenn unterkategorie gewählt: überkategorie markieren
-    const parentName = activeButton.dataset.parent;
-    if (parentName) {
-        const parentButton = document.querySelector('.filter[data-filter="' + parentName + '"]');
-        parentButton.classList.add('is-parent');
-    }
 }
 
 //passt ausschnit dann is dimmed und wenn ned denn entfenrt

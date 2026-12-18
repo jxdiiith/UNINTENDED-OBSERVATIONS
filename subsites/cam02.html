@@ -46,7 +46,7 @@
                 <dt>Frame rate</dt>
                 <dd>25 fps</dd>
                 <dt>Likes</dt>
-                <dd>724</dd> 
+                <dd>724</dd>
                 <dt>Persons</dt>
                 <dd>?? in frame</dd> <!--anzahl personen im ganzen video zählen und eintragen-->
                 <dt>Archived</dt>
@@ -59,8 +59,12 @@
                 <span class="label">Select observation</span>
                 <button class="filter is-active" data-filter="all">All <span class="count">06</span></button>
                 <button class="filter" data-filter="cycling">Cycling <span class="count">02</span></button>
-                <button class="filter" data-filter="walking">Walking <span class="count">03</span></button>
                 <button class="filter" data-filter="sitting">Sitting <span class="count">01</span></button>
+                <button class="filter" data-filter="walking">Walking <span class="count">03</span></button>
+                <span class="divider">|</span>
+                <button class="filter" data-filter="alone">Alone <span class="count">05</span></button>
+                <button class="filter" data-filter="in-pair">In pair <span class="count">01</span></button>
+                <button class="filter is-empty" data-filter="group">Group <span class="count">00</span></button>
             </div>
 
             <div class="cam-grid">
@@ -68,7 +72,7 @@
                     <video src="../media/camsubsite02.mp4" autoplay muted loop playsinline></video>
                 </figure>
 
-                <figure class="obs obs-01" data-category="walking">
+                <figure class="obs obs-01" data-category="walking alone">
                     <figcaption>
                         <span>OBS 02.01</span>
                         <button class="info-toggle">[+]</button>
@@ -77,7 +81,7 @@
                         <video src="../media/OBS_02.01.mp4" autoplay muted loop playsinline></video>
                         <dl class="obs-info">
                             <dt>Visible</dt>
-                            <dd>00:00.00 – 00:04.48</dd> 
+                            <dd>00:00.00 – 00:04.48</dd>
                             <dt>Wearing</dt>
                             <dd>Red shirt, black backpack</dd>
                             <dt>Direction</dt>
@@ -86,7 +90,7 @@
                     </div>
                 </figure>
 
-                <figure class="obs obs-02" data-category="cycling">
+                <figure class="obs obs-02" data-category="cycling alone">
                     <figcaption>
                         <span>OBS 02.02</span>
                         <button class="info-toggle">[+]</button>
@@ -95,16 +99,16 @@
                         <video src="../media/OBS_02.02.mp4" autoplay muted loop playsinline></video>
                         <dl class="obs-info">
                             <dt>Visible</dt>
-                            <dd>00:00.00 – 00:03.20</dd>  
+                            <dd>00:00.00 – 00:03.20</dd>
                             <dt>Wearing</dt>
                             <dd>Black shirt</dd>
                             <dt>Direction</dt>
-                            <dd>Grossbasel</dd> 
+                            <dd>Grossbasel</dd>
                         </dl>
                     </div>
                 </figure>
 
-                <figure class="obs obs-03" data-category="walking">
+                <figure class="obs obs-03" data-category="walking alone">
                     <figcaption>
                         <span>OBS 02.03</span>
                         <button class="info-toggle">[+]</button>
@@ -113,16 +117,16 @@
                         <video src="../media/OBS_02.03.mp4" autoplay muted loop playsinline></video>
                         <dl class="obs-info">
                             <dt>Visible</dt>
-                            <dd>00:00.00 – 00:03.72</dd> 
+                            <dd>00:00.00 – 00:03.72</dd>
                             <dt>Wearing</dt>
                             <dd>Denim shorts, Migros bag</dd>
                             <dt>Direction</dt>
-                            <dd>Kleinbasel</dd> 
+                            <dd>Kleinbasel</dd>
                         </dl>
                     </div>
                 </figure>
 
-                <figure class="obs obs-04" data-category="walking">
+                <figure class="obs obs-04" data-category="walking alone">
                     <figcaption>
                         <span>OBS 02.04</span>
                         <button class="info-toggle">[+]</button>
@@ -131,7 +135,7 @@
                         <video src="../media/OBS_02.04.mp4" autoplay muted loop playsinline></video>
                         <dl class="obs-info">
                             <dt>Visible</dt>
-                            <dd>00:00.00 – 00:02.40</dd> 
+                            <dd>00:00.00 – 00:02.40</dd>
                             <dt>Wearing</dt>
                             <dd>Pink top</dd>
                             <dt>Direction</dt>
@@ -140,7 +144,7 @@
                     </div>
                 </figure>
 
-                <figure class="obs obs-05" data-category="cycling">
+                <figure class="obs obs-05" data-category="cycling alone">
                     <figcaption>
                         <span>OBS 02.05</span>
                         <button class="info-toggle">[+]</button>
@@ -149,16 +153,16 @@
                         <video src="../media/OBS_02.05.mp4" autoplay muted loop playsinline></video>
                         <dl class="obs-info">
                             <dt>Visible</dt>
-                            <dd>00:00.00 – 00:01.12</dd> 
+                            <dd>00:00.00 – 00:01.12</dd>
                             <dt>Wearing</dt>
-                            <dd>Greenish shirt</dd> 
+                            <dd>Greenish shirt</dd>
                             <dt>Direction</dt>
-                            <dd>Kleinbasel</dd> 
+                            <dd>Kleinbasel</dd>
                         </dl>
                     </div>
                 </figure>
 
-                <figure class="obs obs-06" data-category="sitting">
+                <figure class="obs obs-06" data-category="sitting in-pair">
                     <figcaption>
                         <span>OBS 02.06</span>
                         <button class="info-toggle">[+]</button>
@@ -167,7 +171,7 @@
                         <video src="../media/OBS_02.06.mp4" autoplay muted loop playsinline></video>
                         <dl class="obs-info">
                             <dt>Visible</dt>
-                            <dd>00:02.00 – 00:06.36</dd>  
+                            <dd>00:02.00 – 00:06.36</dd>
                             <dt>Wearing</dt>
                             <dd>Unclear</dd>
                             <dt>Direction</dt>
